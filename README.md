@@ -1,46 +1,31 @@
-# Rana Zohaik — Editorial Developer Portfolio
+# Rana Zohaik — Portfolio
 
-A modern, high-fashion editorial portfolio designed for **Rana Zohaik** — Mobile & Full-Stack Architect.
+Personal portfolio for **Rana Zohaik**, software engineer and mobile developer. Built with React 19, Vite, Framer Motion and Lenis smooth scrolling.
 
-## ✨ Features
+## Sections
 
-- **Cinematic 3D Hero Layering**: Seamless depth composition featuring solid bone-cream typography behind the subject portrait, intersected with sharp stroke outlines layered in front.
-- **Dynamic Hero Switcher**: 1-click toggle between `RANA ZOHAIK` and `PORTFOLIO` display modes.
-- **Continuous Ticker Ribbon**: Smooth running marquee highlighting core technology competencies.
-- **Domain Capability Quadrants**: Architectural pillars covering Mobile Engineering, Backends & Resilient APIs, Desktop POS, and Real-Time Telemetry.
-- **Editorial About Spread**: Magazine-style layout highlighting craft, philosophy, and production performance metrics.
-- **Technical Arsenal**: Categorized breakdown across Mobile, Backend, Databases/Cloud, and Web/Desktop ecosystems.
-- **Featured Works & Case Studies**: Project showcases for *Fixio*, *AR Shanwari Hujra*, and *STB Driver* with an interactive case study modal.
-- **Interactive Contact Hub**: One-click copy email button with feedback tooltip, and direct channels to GitHub, LinkedIn, and Instagram.
+- **Hero**: layered "RANA ZOHAIK" typography around a cut-out portrait, with mouse parallax.
+- **Tech ticker**: scrolling ribbon of the main technologies.
+- **About**: short bio and key numbers.
+- **Selected work**: a filterable grid of every project. Click a card to open a gallery with pictures, a description, highlights, the tech stack and links (including the Waykin App Store button).
+- **Experience / Education**, **Technical Arsenal** and a **Contact** form (sent through FormSubmit, with a `mailto:` fallback if it fails).
+- **CV viewer** with PDF download.
 
-## 🛠️ Tech Stack
+## Adding or editing a project
 
-- **Framework**: React 19 + Vite
-- **Motion & Interactions**: Framer Motion
-- **Icons**: Lucide React
-- **Typography**: Bebas Neue, Anton, Plus Jakarta Sans, Space Grotesk
-- **Styling**: Pure Modern CSS with responsive design
+All projects live in [`src/data/projects.js`](src/data/projects.js). Add an object to the `projects` array and it shows up in the grid, the filters and the modal. Put pictures in `src/assets/showcase/<project>/` and reference them with `img("showcase/<project>/<file>.jpg")`.
 
-## 🚀 Getting Started
+### Waykin App Store link
 
-### Installation
+Set `WAYKIN_APP_STORE_URL` at the top of `src/data/projects.js` to the real link (`https://apps.apple.com/app/waykin/id…`). Until it is set, the button opens an App Store search for "Waykin".
+
+## Scripts
 
 ```bash
 npm install
+npm run dev      # development server
+npm run build    # production build in dist/
+npm run lint
 ```
-
-### Development Server
-
-```bash
-npm run dev
-```
-
-### Production Build
-
-```bash
-npm run build
-```
-
----
 
 © 2026 Rana Zohaik. All rights reserved.

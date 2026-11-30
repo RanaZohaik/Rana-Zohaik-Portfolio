@@ -1,13 +1,9 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Lenis from "lenis";
 import {
   ArrowUpRight,
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Briefcase,
-  GraduationCap,
   Smartphone,
   Monitor,
   Globe,
@@ -15,17 +11,16 @@ import {
   Check,
   Menu,
   X,
-  Mail,
   Send,
   Download,
   ExternalLink,
   Eye,
-  ArrowUp
+  ArrowUp,
+  Sparkles
 } from "lucide-react";
 import {
   RiBriefcase3Line,
   RiGraduationCapLine,
-  RiArrowRightUpLine,
   RiLinkedinFill,
   RiGithubLine,
   RiWhatsappLine,
@@ -36,37 +31,25 @@ import {
 import heroSuitPortrait from "./assets/rana-portrait.png";
 import storyLoungePortrait from "./assets/img1.png";
 
-// Generated High-Res Project Thumbnail Images
-import project1Thumbnail from "./assets/projects/project-1.png";
-import project2Thumbnail from "./assets/projects/project-2.png";
-import project3Thumbnail from "./assets/projects/project-3.png";
-import project4Thumbnail from "./assets/projects/project-4.png";
-import project5Thumbnail from "./assets/projects/project-5.png";
-import project6Thumbnail from "./assets/projects/project-6.png";
+import Showcase from "./components/Showcase";
+import { projects } from "./data/projects";
 
 import "./App.css";
+
+const TICKER_ITEMS = ["Flutter", "React Native", "Swift & AlarmKit", "Laravel", "Firebase", "Electron POS", "ASP.NET Core", "Local AI", "SQL Server", "Thermal Printing"];
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
-  const [heroParallax, setHeroParallax] = useState({ x: 0, y: 0 });
   const [activeWorkTab, setActiveWorkTab] = useState("experience"); // "experience" | "education"
-
-  // Continuous 1-Second Auto-Slide Project Carousel State
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [cardStep, setCardStep] = useState(440);
-  const firstCardRef = useRef(null);
-  const [selectedProject, setSelectedProject] = useState(null);
   const [showResumeModal, setShowResumeModal] = useState(false);
+  const cursorLightRef = useRef(null);
 
   // Contact Form State (Direct Delivery to zohaik.muhammad@gmail.com)
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(""); // "" | "success" | "error"
   const [copiedEmail, setCopiedEmail] = useState(false);
-
-  const carouselRef = useRef(null);
 
   // Initialize Lenis Smooth Scrolling
   useEffect(() => {
@@ -88,176 +71,63 @@ export default function App() {
     };
   }, []);
 
-  // Mouse Parallax & Navigation Scroll Listener
+  // Navigation scroll state + mouse parallax. The mouse position is written straight to
+  // CSS variables (no React state) so moving the mouse never re-renders the page.
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 30);
 
+    let frame = 0;
     const handleMouseMove = (e) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-      const { innerWidth, innerHeight } = window;
-      const offsetX = (e.clientX - innerWidth / 2) / (innerWidth / 2);
-      const offsetY = (e.clientY - innerHeight / 2) / (innerHeight / 2);
-      setHeroParallax({ x: offsetX * 12, y: offsetY * 7 });
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const { innerWidth, innerHeight } = window;
+        const root = document.documentElement.style;
+        root.setProperty("--px", ((e.clientX - innerWidth / 2) / (innerWidth / 2)) * 12);
+        root.setProperty("--py", ((e.clientY - innerHeight / 2) / (innerHeight / 2)) * 7);
+        if (cursorLightRef.current) {
+          cursorLightRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+          cursorLightRef.current.style.opacity = 1;
+        }
+      });
     };
 
-    window.addEventListener("scroll", handleScroll);
-    window.addEventListener("mousemove", handleMouseMove);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
-
-  // Continuous 1-Second Looping Slideshow (Never Stops)
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % projects.length);
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  // Dynamically Measure Card Width + Gap for Perfect Responsiveness
-  useEffect(() => {
-    const updateStep = () => {
-      if (firstCardRef.current) {
-        const rect = firstCardRef.current.getBoundingClientRect();
-        const gap = window.innerWidth <= 768 ? 20 : 32;
-        setCardStep(rect.width + gap);
-      }
-    };
-    updateStep();
-    const timer = setTimeout(updateStep, 150);
-    window.addEventListener("resize", updateStep);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("resize", updateStep);
-    };
-  }, []);
-
-  // Projects Data with Real Pictures
-  const projects = [
-    {
-      num: "01",
-      category: "Mobile",
-      title: "Fixio - Rental & Marketplace",
-      techstack: "Flutter, Dart, Firebase, Cloud Firestore, Riverpod, Google Maps",
-      desc: "Comprehensive mobile rental and commerce marketplace enabling users to browse, list, and rent heavy tools and consumer equipment with real-time Firestore sync and localized discovery.",
-      thumbnail: project1Thumbnail,
-      features: [
-        "Real-time rental equipment catalog & availability",
-        "Instant user-to-owner in-app messaging & alerts",
-        "Secure Firebase authentication & image storage",
-        "Geolocation-based item search & distance filters",
-      ],
-      githubUrl: "https://github.com/RanaZohaik",
-    },
-    {
-      num: "02",
-      category: "POS Software",
-      title: "AR Shanwari Restaurant POS",
-      techstack: "React JS, Electron, Express, SQLite, Thermal Printing, Tailwind CSS",
-      desc: "Enterprise desktop point-of-sale and kitchen order management system built for high-volume restaurant operations, local offline-first transactions, and multi-printer dispatch.",
-      thumbnail: project2Thumbnail,
-      features: [
-        "Zero-downtime offline transactions with embedded SQLite",
-        "Automatic thermal kitchen ticket routing by prep station",
-        "Daily cashier shift summaries and revenue audit ledgers",
-        "Streamlined order processing time by over 40%",
-      ],
-      githubUrl: "https://github.com/RanaZohaik",
-    },
-    {
-      num: "03",
-      category: "Web",
-      title: "Learning Management System",
-      techstack: "ASP.NET Core MVC, C#, SQL Server, Bootstrap, Entity Framework Core",
-      desc: "Robust web-based university management system for handling academic records, student enrollment, course rosters, instructor evaluations, and institutional metrics.",
-      thumbnail: project3Thumbnail,
-      features: [
-        "Role-based authentication (Admin, Instructor, Student)",
-        "Normalized relational database schemas on SQL Server",
-        "Course grading ledgers, assignment uploads & reports",
-        "Dynamic curriculum scheduling with audit trails",
-      ],
-      githubUrl: "https://github.com/RanaZohaik",
-    },
-    {
-      num: "04",
-      category: "Mobile",
-      title: "STB Courier & Driver Dispatch",
-      techstack: "Flutter, Dart, Laravel Backend, Google Maps API, WebSockets",
-      desc: "High-performance on-demand logistics dispatch application featuring live GPS driver route telemetry, job acceptance queues, passenger state synchronization, and push alerts.",
-      thumbnail: project4Thumbnail,
-      features: [
-        "Background GPS location beacon with bearing rotation",
-        "Real-time socket job broadcast and instant driver bidding",
-        "Automated fare calculation & multi-stop route guidance",
-        "Sub-second websocket order state reconciliation",
-      ],
-      githubUrl: "https://github.com/RanaZohaik",
-    },
-    {
-      num: "05",
-      category: "Software",
-      title: "Retail Inventory Management",
-      techstack: "SQL Server, Database Management, C#, Stored Procedures, WinForms",
-      desc: "Desktop inventory control and supply ledger software engineered to track product stock levels, sales velocity, supplier restock thresholds, and automated ledger reporting.",
-      thumbnail: project5Thumbnail,
-      features: [
-        "Barcode / SKU stock entry and automated restock alerts",
-        "Optimized SQL Server stored procedures for rapid lookups",
-        "Sales record archives and daily profitability analysis",
-        "Multi-warehouse tracking and vendor invoice management",
-      ],
-      githubUrl: "https://github.com/RanaZohaik",
-    },
-    {
-      num: "06",
-      category: "System",
-      title: "Admission Workflow Optimization",
-      techstack: "BPMN 2.0, Process Analysis, Administrative Systems Modeling",
-      desc: "Modeled, analyzed, and re-engineered the administrative university admission workflow using BPMN methodology, eliminating paper-based bottlenecks and achieving 70% process efficiency.",
-      thumbnail: project6Thumbnail,
-      features: [
-        "Complete end-to-end process mapping from application to matriculation",
-        "Identified key bureaucratic delays and designed automated stages",
-        "Achieved documented 70% turnaround time improvement",
-        "Standardized operational guidelines for departmental faculty",
-      ],
-      githubUrl: "https://github.com/RanaZohaik",
-    },
-  ];
 
   // Work Experience Data (From CV)
   const workExperience = [
     {
       role: "Mobile Application Developer",
       company: "Astapor Technologies",
-      year: "Sep-\nPresent 26",
+      year: "Sep 2026\n— Now",
       description:
         "Developing cross-platform mobile applications using React Native. Building core features, integrating RESTful backend APIs, debugging performance bottlenecks, and improving mobile application responsiveness across iOS and Android.",
     },
     {
       role: "Manager & Software Developer",
       company: "AR Shanwari Hujra",
-      year: "June-\nSep- 26",
+      year: "Jun —\nSep 2026",
       description:
         "Managed daily restaurant operations, including staff coordination, customer service, order management, and overall workflow. Designed and developed a customized POS system for restaurant operations and developed a mobile application to improve ordering, management, and customer experience.",
     },
     {
       role: "Flutter & Backend Intern",
       company: "Techno Fortress Software House",
-      year: "Nov-\nMay- 26",
+      year: "Nov 2025 —\nMay 2026",
       description:
         "Developed mobile application features using Flutter and Dart, integrating Firebase for authentication and database management. Assisted in Laravel backend development and API integration, debugging software issues and supporting the development of real-world applications.",
     },
     {
       role: "Teacher",
       company: "Fatima Public School",
-      year: "June-\nAug- 24",
+      year: "Jun —\nAug 2024",
       description:
         "Taught secondary-level students, delivering lessons, explaining core computer and STEM concepts, and supporting students in their academic development. Managed classroom activities, prepared learning materials, and maintained an effective, organized learning environment.",
     },
@@ -298,33 +168,23 @@ export default function App() {
     },
   ];
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % projects.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + projects.length) % projects.length);
-  };
-
   const copyEmail = () => {
     navigator.clipboard.writeText("zohaik.muhammad@gmail.com");
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  // Direct Gmail Dispatch Function
+  // Contact form. Posts to FormSubmit; if that fails we say so and offer a mailto link
+  // instead of pretending the message went through.
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitStatus("");
 
     try {
-      // Dispatches directly to zohaik.muhammad@gmail.com via FormSubmit endpoint
       const response = await fetch("https://formsubmit.co/ajax/zohaik.muhammad@gmail.com", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
@@ -333,24 +193,24 @@ export default function App() {
           _template: "table",
         }),
       });
-
-      if (response.ok) {
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.success !== "false" && result.success !== false) {
         setSubmitStatus("success");
         setFormData({ name: "", email: "", message: "" });
       } else {
-        // Fallback: Open mailto with filled details directly
-        window.location.href = `mailto:zohaik.muhammad@gmail.com?subject=Portfolio%20Inquiry%20from%20${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}%0A%0AFrom:%20${encodeURIComponent(formData.name)}%20(${encodeURIComponent(formData.email)})`;
-        setSubmitStatus("success");
+        setSubmitStatus("error");
       }
-    } catch (err) {
-      // Fallback
-      window.location.href = `mailto:zohaik.muhammad@gmail.com?subject=Portfolio%20Inquiry%20from%20${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}%0A%0AFrom:%20${encodeURIComponent(formData.name)}%20(${encodeURIComponent(formData.email)})`;
-      setSubmitStatus("success");
+    } catch {
+      setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus(""), 6000);
+      setTimeout(() => setSubmitStatus((cur) => (cur === "success" ? "" : cur)), 6000);
     }
   };
+
+  const mailtoHref = `mailto:zohaik.muhammad@gmail.com?subject=${encodeURIComponent(
+    `Portfolio inquiry from ${formData.name || "your website"}`
+  )}&body=${encodeURIComponent(formData.message)}`;
 
   return (
     <>
@@ -358,13 +218,7 @@ export default function App() {
       <div className="film-grain" />
 
       {/* Ambient cursor radial light */}
-      <div
-        className="cursor-light"
-        style={{
-          left: `${mousePos.x}px`,
-          top: `${mousePos.y}px`,
-        }}
-      />
+      <div className="cursor-light" ref={cursorLightRef} />
 
       {/* ============================================================
           TOP NAVIGATION BAR (Clean, Responsive & Focused)
@@ -488,7 +342,7 @@ export default function App() {
             <div
               className="hero-warm-glow"
               style={{
-                transform: `translate(calc(-50% + ${heroParallax.x * 0.4}px), calc(-50% + ${heroParallax.y * 0.3}px))`,
+                transform: "translate(calc(-50% + var(--px, 0) * 0.4px), calc(-50% + var(--py, 0) * 0.3px))",
               }}
             />
 
@@ -511,7 +365,7 @@ export default function App() {
               <div
                 className="hero-typography-layer"
                 style={{
-                  transform: `translate(${heroParallax.x * -0.2}px, ${heroParallax.y * -0.1}px)`,
+                  transform: "translate(calc(var(--px, 0) * -0.2px), calc(var(--py, 0) * -0.1px))",
                 }}
               >
                 <h1 className="hero-giant-word">
@@ -526,7 +380,7 @@ export default function App() {
                   alt="Rana Zohaik"
                   className="hero-subject-img"
                   style={{
-                    transform: `translate(${heroParallax.x * 0.35}px, ${heroParallax.y * 0.25}px)`,
+                    transform: "translate(calc(var(--px, 0) * 0.35px), calc(var(--py, 0) * 0.25px))",
                   }}
                 />
               </div>
@@ -535,7 +389,7 @@ export default function App() {
               <div
                 className="hero-typography-layer hero-stroke-layer"
                 style={{
-                  transform: `translate(${heroParallax.x * -0.2}px, ${heroParallax.y * -0.1}px)`,
+                  transform: "translate(calc(var(--px, 0) * -0.2px), calc(var(--py, 0) * -0.1px))",
                 }}
               >
                 <div className="hero-giant-word stroke-word">
@@ -558,6 +412,19 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* ============================================================
+            TECH TICKER
+            ============================================================ */}
+        <div className="ticker" aria-hidden="true">
+          <div className="ticker__track">
+            {[...TICKER_ITEMS, ...TICKER_ITEMS].map((t, i) => (
+              <span key={i} className="ticker__item">
+                <Sparkles size={16} /> {t}
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* ============================================================
             ABOUT ME SECTION
@@ -594,8 +461,8 @@ export default function App() {
                   <div className="about__stat-label">Years Hands-On Dev</div>
                 </div>
                 <div className="about__stat-box">
-                  <div className="about__stat-num">6+</div>
-                  <div className="about__stat-label">Production Projects</div>
+                  <div className="about__stat-num">{projects.length}</div>
+                  <div className="about__stat-label">Projects Built</div>
                 </div>
                 <div className="about__stat-box">
                   <div className="about__stat-num">70%</div>
@@ -619,115 +486,9 @@ export default function App() {
         </section>
 
         {/* ============================================================
-            PROJECTS SECTION (Infinite 1-Second Looping Slideshow)
+            PROJECTS — filterable grid with picture galleries (src/data/projects.js)
             ============================================================ */}
-        <section className="projects section" id="projects">
-          <div className="container">
-            {/* Top Glowing Orb & Heading */}
-            <div className="projects__header-wrap">
-              <div className="section-orb-glow" />
-              <h2 className="section__title">
-                I make Incredible <br />
-                <span>Projects</span>
-              </h2>
-
-              {/* Automatic Slideshow Indicator Badge */}
-              <div className="projects__auto-pill">
-                <span className="projects__auto-dot" />
-                <span>1-SECOND INFINITE LOOPING SLIDESHOW</span>
-              </div>
-            </div>
-
-            {/* Continuous Carousel Container */}
-            <div className="projects__carousel-container">
-              <div className="projects__track-wrapper" ref={carouselRef}>
-                <div
-                  className="projects__track"
-                  style={{
-                    transform: `translateX(-${currentSlide * cardStep}px)`,
-                  }}
-                >
-                  {projects.map((proj, pIdx) => (
-                    <article
-                      key={pIdx}
-                      ref={pIdx === 0 ? firstCardRef : null}
-                      className="projects__card"
-                      onClick={() => setSelectedProject(proj)}
-                    >
-                      {/* Ambient card glow */}
-                      <div className="projects__card-ambient" />
-
-                      {/* Number & Category Pill */}
-                      <div className="projects__number">
-                        <h1>{proj.num}</h1>
-                        <h3>{proj.category}</h3>
-                      </div>
-
-                      {/* Project Data */}
-                      <div className="projects__data">
-                        <h2 className="projects__title">{proj.title}</h2>
-                        <p className="projects__subtitle">Techstack used</p>
-                        <p className="projects__description">{proj.techstack}</p>
-                      </div>
-
-                      {/* Real Picture Thumbnail */}
-                      <div className="projects__image">
-                        <img
-                          src={proj.thumbnail}
-                          alt={proj.title}
-                          className="projects__img"
-                        />
-
-                        {/* Floating Arrow button on top right of thumbnail */}
-                        <a
-                          href={proj.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="projects__button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                          }}
-                          title="View Repository / Demo"
-                        >
-                          <RiArrowRightUpLine />
-                        </a>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
-
-              {/* Slideshow Controls */}
-              <div className="projects__controls">
-                <button
-                  className="projects__arrow-btn"
-                  onClick={prevSlide}
-                  aria-label="Previous Project"
-                >
-                  <ChevronLeft size={22} />
-                </button>
-
-                <div className="projects__dots">
-                  {projects.map((_, dotIdx) => (
-                    <span
-                      key={dotIdx}
-                      className={`projects__dot ${currentSlide === dotIdx ? "active" : ""}`}
-                      onClick={() => setCurrentSlide(dotIdx)}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  className="projects__arrow-btn"
-                  onClick={nextSlide}
-                  aria-label="Next Project"
-                >
-                  <ChevronRight size={22} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Showcase />
 
         {/* ============================================================
             WORK EXPERIENCE & EDUCATION SECTION
@@ -952,17 +713,27 @@ export default function App() {
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? (
-                    "Sending to Gmail..."
+                    "Sending..."
                   ) : submitStatus === "success" ? (
                     <>
-                      <Check size={18} /> Message Sent to Gmail!
+                      <Check size={18} /> Message sent. Thank you!
                     </>
                   ) : (
                     <>
-                      Send to My Gmail <Send size={16} />
+                      Send message <Send size={16} />
                     </>
                   )}
                 </button>
+
+                {submitStatus === "error" && (
+                  <p role="alert" style={{ marginTop: "0.9rem", fontSize: "0.88rem", color: "#f0a08a", lineHeight: 1.6 }}>
+                    Couldn't send the message right now.{" "}
+                    <a href={mailtoHref} style={{ textDecoration: "underline" }}>
+                      Email me directly instead
+                    </a>
+                    .
+                  </p>
+                )}
               </form>
             </div>
           </div>
@@ -1058,7 +829,7 @@ export default function App() {
           {/* Bottom Bar: Copyright & Back to Top */}
           <div className="footer__bottom-bar">
             <p className="footer__copy">
-              © 2026 <span>Rana Zohaik</span>. Built with React, Framer Motion, GSAP & Lenis. All rights reserved.
+              © 2026 <span>Rana Zohaik</span>. Built with React, Framer Motion & Lenis. All rights reserved.
             </p>
 
             <a href="#hero" className="footer__back-to-top">
@@ -1156,108 +927,6 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* ============================================================
-          PROJECT DETAIL MODAL
-          ============================================================ */}
-      <AnimatePresence>
-        {selectedProject && (
-          <div className="modal-overlay" onClick={() => setSelectedProject(null)}>
-            <motion.div
-              className="modal-card"
-              onClick={(e) => e.stopPropagation()}
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-            >
-              <button
-                className="modal-close-btn"
-                onClick={() => setSelectedProject(null)}
-              >
-                <X size={20} />
-              </button>
-
-              <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", marginBottom: "0.75rem" }}>
-                <span style={{ fontSize: "1.8rem", fontWeight: 800, color: "var(--color-bone)" }}>
-                  {selectedProject.num}
-                </span>
-                <span
-                  style={{
-                    fontSize: "0.82rem",
-                    background: "rgba(230, 224, 214, 0.08)",
-                    border: "1px solid rgba(230, 224, 214, 0.2)",
-                    padding: "0.3rem 0.8rem",
-                    borderRadius: "20px",
-                    color: "var(--color-bone)",
-                  }}
-                >
-                  {selectedProject.category}
-                </span>
-              </div>
-
-              <div style={{ borderRadius: "1.5rem", overflow: "hidden", marginBottom: "1.25rem", border: "1px solid var(--border-color)" }}>
-                <img
-                  src={selectedProject.thumbnail}
-                  alt={selectedProject.title}
-                  style={{ width: "100%", height: "230px", objectFit: "cover" }}
-                />
-              </div>
-
-              <h2 style={{ fontSize: "1.5rem", marginBottom: "0.6rem", color: "var(--color-bone)" }}>
-                {selectedProject.title}
-              </h2>
-
-              <p style={{ color: "var(--color-tobacco)", fontWeight: 600, fontSize: "0.88rem", marginBottom: "1.1rem" }}>
-                {selectedProject.techstack}
-              </p>
-
-              <p style={{ lineHeight: 1.7, color: "var(--text-color)", marginBottom: "1.5rem" }}>
-                {selectedProject.desc}
-              </p>
-
-              <div style={{ marginBottom: "1.75rem" }}>
-                <h4 style={{ fontSize: "0.95rem", color: "var(--color-bone)", marginBottom: "0.85rem" }}>
-                  Key Architecture & Engineering Highlights
-                </h4>
-                <ul style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-                  {selectedProject.features.map((feat, idx) => (
-                    <li
-                      key={idx}
-                      style={{
-                        display: "flex",
-                        alignItems: "flex-start",
-                        gap: "0.6rem",
-                        fontSize: "0.88rem",
-                        color: "var(--text-color)",
-                      }}
-                    >
-                      <Check size={16} color="var(--color-bone)" style={{ flexShrink: 0, marginTop: "2px" }} />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div style={{ display: "flex", gap: "1rem" }}>
-                <a
-                  href={selectedProject.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="button"
-                  style={{ flex: 1 }}
-                >
-                  <RiGithubLine size={18} /> View Repository
-                </a>
-                <button
-                  className="button button-secondary"
-                  onClick={() => setSelectedProject(null)}
-                >
-                  Close
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </>
   );
 }
