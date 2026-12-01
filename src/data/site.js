@@ -44,9 +44,8 @@ export const facts = [
 ];
 
 export const stats = [
-  { value: 3.12, decimals: 2, label: "CGPA in BS Software Engineering" },
-  { key: "projects", value: 0, label: "Projects in this portfolio" },
-  { value: 4, label: "Roles: developer, manager, intern and teacher" },
+  { tag: "Education", value: 3.12, decimals: 2, of: 4, label: "CGPA in BS Software Engineering" },
+  { tag: "Portfolio", key: "projects", value: 0, label: "Projects in this portfolio" },
 ];
 
 export const experience = [

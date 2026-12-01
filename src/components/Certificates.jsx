@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Download, ExternalLink, X } from "lucide-react";
+import { ArrowUpRight, Download, ExternalLink, PenLine, X } from "lucide-react";
 import { certificates } from "../data/site";
 import { useLockScroll } from "../hooks/useLockScroll";
 import Reveal from "./Reveal";
@@ -16,34 +16,43 @@ const art = {
 };
 
 function CertCard({ cert, index, onOpen }) {
-  const { src } = art[cert.id];
+  const { src, portrait } = art[cert.id];
+  const tilt = index % 2 === 0 ? -1.4 : 1.4;
+
   return (
     <motion.button
       type="button"
-      className="card glass"
+      className={`cert glass ${portrait ? "is-portrait" : ""}`}
       onClick={() => onOpen(cert)}
-      initial={{ opacity: 0, y: 36 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-      transition={{ duration: 0.7, delay: index * 0.1, ease }}
+      initial={{ opacity: 0, y: 44, filter: "blur(8px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+      transition={{ duration: 0.9, delay: index * 0.12, ease }}
       aria-label={`Open ${cert.title}`}
     >
-      <div className="card__media cert__media">
-        <img src={src} alt={`${cert.kind}: ${cert.title}`} className="card__img" loading="lazy" />
+      {/* the document sits on a tinted glass stage and straightens when you hover */}
+      <div className="cert__stage">
+        <span className="cert__no">{String(index + 1).padStart(2, "0")}</span>
+        <span className="cert__kind">{cert.kind}</span>
+        <div className="cert__paper" style={{ "--tilt": `${tilt}deg` }}>
+          <img src={src} alt={`${cert.kind}: ${cert.title}`} loading="lazy" />
+        </div>
+        <span className="cert__shine" aria-hidden="true" />
       </div>
 
-      <div className="card__body">
-        <span className="chip">{cert.kind}</span>
-        <h3 className="card__title">{cert.title}</h3>
+      <div className="cert__text">
+        <h3 className="cert__title">{cert.title}</h3>
         <p className="cert__meta">
           {cert.issuer}
           {cert.date && <span> · {cert.date}</span>}
         </p>
-        <p className="card__tagline cert__summary">{cert.summary}</p>
+        <p className="cert__summary">{cert.summary}</p>
 
-        <div className="card__foot">
-          <span className="cert__signed">Signed by {cert.signedShort}</span>
-          <span className="card__go" aria-hidden="true">
+        <div className="cert__foot">
+          <span className="cert__signed">
+            <PenLine size={15} /> Signed by {cert.signedShort}
+          </span>
+          <span className="cert__go" aria-hidden="true">
             <ArrowUpRight size={18} />
           </span>
         </div>
