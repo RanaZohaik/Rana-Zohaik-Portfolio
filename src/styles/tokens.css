@@ -1,0 +1,173 @@
+/* ============================================================
+   DESIGN TOKENS
+   <html data-theme="light|dark" data-accent="orange|navy|emerald|crimson">
+   Every colour on the site comes from these variables.
+   ============================================================ */
+
+:root {
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --container: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-h: 80px;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* spacing scale (8px base) */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4rem;
+  --s-7: 6rem;
+  --section-y: clamp(3.25rem, 6vw, 5.25rem);
+}
+
+/* ---------- Mode: glass surfaces ---------- */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --glass-bg: rgba(255, 255, 255, 0.52);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(var(--ink-rgb), 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 18px 48px -22px rgba(var(--ink-rgb), 0.28);
+  --scrim: rgba(var(--ink-rgb), 0.45);
+  --media-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.22));
+  --frame-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.3));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-strong: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+  --scrim: rgba(0, 0, 0, 0.62);
+  --media-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06));
+  --frame-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.13));
+}
+
+/* ---------- Accent: orange ---------- */
+
+:root[data-accent="orange"][data-theme="light"] {
+  --bg: #f4f2ee;
+  --bg-alt: #ebe8e2;
+  --text: #17171a;
+  --text-2: #62605b;
+  --ink-rgb: 23, 23, 26;
+  --accent: #c2410c;
+  --accent-rgb: 194, 65, 12;
+  --accent-text: #b13a09;
+  --on-accent: #ffffff;
+  --glow: 0.1;
+}
+:root[data-accent="orange"][data-theme="dark"] {
+  --bg: #111112;
+  --bg-alt: #171718;
+  --text: #f1efec;
+  --text-2: #a09c96;
+  --ink-rgb: 241, 239, 236;
+  --accent: #f97316;
+  --accent-rgb: 249, 115, 22;
+  --accent-text: #fb923c;
+  --on-accent: #16100a;
+  --glow: 0.13;
+}
+
+/* ---------- Accent: navy ---------- */
+
+:root[data-accent="navy"][data-theme="light"] {
+  --bg: #f3f6fb;
+  --bg-alt: #e8eef8;
+  --text: #0f1a2e;
+  --text-2: #55627a;
+  --ink-rgb: 15, 26, 46;
+  --accent: #1e3a8a;
+  --accent-rgb: 30, 58, 138;
+  --accent-text: #1e3a8a;
+  --on-accent: #ffffff;
+  --glow: 0.18;
+}
+:root[data-accent="navy"][data-theme="dark"] {
+  --bg: #0a1222;
+  --bg-alt: #0e182c;
+  --text: #eaf0fb;
+  --text-2: #93a3bf;
+  --ink-rgb: 234, 240, 251;
+  --accent: #6f93f5;
+  --accent-rgb: 111, 147, 245;
+  --accent-text: #8fadff;
+  --on-accent: #0a1222;
+  --glow: 0.22;
+}
+
+/* ---------- Accent: emerald ---------- */
+
+:root[data-accent="emerald"][data-theme="light"] {
+  --bg: #f2f7f4;
+  --bg-alt: #e6f0ea;
+  --text: #11201a;
+  --text-2: #546a60;
+  --ink-rgb: 17, 32, 26;
+  --accent: #17694f;
+  --accent-rgb: 23, 105, 79;
+  --accent-text: #17694f;
+  --on-accent: #ffffff;
+  --glow: 0.2;
+}
+:root[data-accent="emerald"][data-theme="dark"] {
+  --bg: #09130f;
+  --bg-alt: #0e1a15;
+  --text: #e8f3ee;
+  --text-2: #8fa89c;
+  --ink-rgb: 232, 243, 238;
+  --accent: #4fd1a1;
+  --accent-rgb: 79, 209, 161;
+  --accent-text: #6fe0b6;
+  --on-accent: #06140e;
+  --glow: 0.2;
+}
+
+/* ---------- Accent: graphite ---------- */
+
+:root[data-accent="graphite"][data-theme="light"] {
+  --bg: #f3f3f1;
+  --bg-alt: #eaeae7;
+  --text: #151617;
+  --text-2: #5e6165;
+  --ink-rgb: 21, 22, 23;
+  --accent: #1f2327;
+  --accent-rgb: 31, 35, 39;
+  --accent-text: #1f2327;
+  --on-accent: #ffffff;
+  --glow: 0.08;
+}
+:root[data-accent="graphite"][data-theme="dark"] {
+  --bg: #0f1011;
+  --bg-alt: #151617;
+  --text: #edeeee;
+  --text-2: #9a9ea3;
+  --ink-rgb: 237, 238, 238;
+  --accent: #e4e6e8;
+  --accent-rgb: 228, 230, 232;
+  --accent-text: #e4e6e8;
+  --on-accent: #0f1011;
+  --glow: 0.07;
+}
+
+/* ---------- Derived ---------- */
+
+:root {
+  --line: rgba(var(--ink-rgb), 0.12);
+  --accent-soft: rgba(var(--accent-rgb), 0.12);
+  --accent-line: rgba(var(--accent-rgb), 0.4);
+}

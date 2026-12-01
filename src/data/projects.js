@@ -31,7 +31,6 @@ export const projects = [
     role: "Mobile developer",
     status: "iOS app",
     device: "phone", // phone screenshots are portrait
-    accent: "#ff5f6d",
     cover: img("showcase/waykin/01-wake-up-for-real.jpg"),
     fan: [
       img("showcase/waykin/02-missions.jpg"),
@@ -68,7 +67,6 @@ export const projects = [
     year: "2026",
     role: "Full-stack developer",
     device: "desktop",
-    accent: "#ff6b35",
     cover: img("showcase/astafood/dashboard.jpg"),
     desc:
       "AstaFood is a complete restaurant platform. Owners and managers run the business from a web admin panel, while cashiers and waiters take orders on a tablet that prints tickets straight to thermal printers. Both sides share one Laravel backend and one database, and a desktop installer lets a restaurant run it on a single machine.",
@@ -100,10 +98,9 @@ export const projects = [
     role: "AI / backend developer",
     status: "Research prototype",
     device: "desktop",
-    accent: "#8c6bff",
-    cover: img("showcase/avatar/avatar1.jpg"),
+    cover: img("showcase/avatar/live-menu.jpg"),
     desc:
-      "A research prototype you talk to like a video call. It looks like the person, makes their expressions, and replies in their cloned voice in Urdu, English or the mix of both. It listens continuously and can be interrupted mid-sentence. Everything runs locally on two Macs with no cloud AI, and the phone browser is the only client. Voice cloning requires the person's consent.",
+      "A research prototype you talk to like a video call, with Maya and Jon as front-counter hosts for the restaurant POS. It looks like the person, makes their expressions, and replies in their cloned voice in Urdu, English or the mix of both. It listens continuously and can be interrupted mid-sentence. Everything runs locally on two Macs with no cloud AI, and the phone browser is the only client. Voice cloning requires the person's consent.",
     highlights: [
       "Cloned voice for every sentence, in Urdu, English and mixed speech",
       "Replies stream sentence by sentence so the voice starts speaking sooner",
@@ -113,10 +110,13 @@ export const projects = [
     ],
     stack: ["Python", "Whisper", "Chatterbox TTS", "LivePortrait", "Local LLM", "WebSockets", "Apple Silicon"],
     gallery: [
-      { src: img("showcase/avatar/avatar1.jpg"), caption: "What the avatar does (illustration)" },
-      { src: img("showcase/avatar/avatar2.jpg"), caption: "How it works (illustration)" },
+      { src: img("showcase/avatar/live-menu.jpg"), caption: "Maya on a call, with the AstaFood menu beside her" },
+      { src: img("showcase/avatar/live-order.jpg"), caption: "The order builds up as items are added" },
+      { src: img("showcase/avatar/live-maya.jpg"), caption: "Maya greets the guest" },
+      { src: img("showcase/avatar/live-jon.jpg"), caption: "Jon greets the guest" },
+      { src: img("showcase/avatar/live-people.jpg"), caption: "Pick a host to call" },
     ],
-    note: "Illustrations are shown instead of screenshots to protect the privacy of the people the avatars are built from.",
+    note: "Screenshots are from the running app. Maya and Jon are the front-counter hosts built for the restaurant POS; their faces are AI-generated demo faces.",
     links: [],
   },
   {
@@ -125,7 +125,6 @@ export const projects = [
     title: "Fixio — Rental & Marketplace",
     tagline: "Rent heavy tools and equipment from people nearby.",
     device: "desktop",
-    accent: "#4aa8ff",
     cover: img("projects/project-1.png"),
     desc:
       "A mobile rental and commerce marketplace where users browse, list and rent tools and consumer equipment, with real-time Firestore sync and location-based discovery.",
@@ -145,7 +144,6 @@ export const projects = [
     title: "AR Shanwari Restaurant POS",
     tagline: "Offline-first point of sale for a busy restaurant.",
     device: "desktop",
-    accent: "#e2a24a",
     cover: img("projects/project-2.png"),
     desc:
       "A desktop point-of-sale and kitchen order system for high-volume restaurant service, built around local offline transactions and multi-printer dispatch.",
@@ -157,86 +155,6 @@ export const projects = [
     ],
     stack: ["React", "Electron", "Express", "SQLite", "Thermal printing", "Tailwind"],
     gallery: [{ src: img("projects/project-2.png"), caption: "AR Shanwari POS" }],
-    links: [{ kind: "github", label: "View on GitHub", href: "https://github.com/RanaZohaik" }],
-  },
-  {
-    id: "stb",
-    category: "Mobile",
-    title: "STB Courier & Driver Dispatch",
-    tagline: "Live driver tracking and job dispatch.",
-    device: "desktop",
-    accent: "#3ddc97",
-    cover: img("projects/project-4.png"),
-    desc:
-      "An on-demand logistics app with live GPS driver telemetry, job queues, order state sync and push alerts, backed by a Laravel API.",
-    highlights: [
-      "Background GPS beacon with bearing rotation",
-      "Real-time socket job broadcast and driver acceptance",
-      "Automatic fare calculation and multi-stop routes",
-      "Sub-second order state sync over WebSockets",
-    ],
-    stack: ["Flutter", "Dart", "Laravel", "Google Maps API", "WebSockets"],
-    gallery: [{ src: img("projects/project-4.png"), caption: "STB Courier" }],
-    links: [{ kind: "github", label: "View on GitHub", href: "https://github.com/RanaZohaik" }],
-  },
-  {
-    id: "lms",
-    category: "Web & Systems",
-    title: "Learning Management System",
-    tagline: "Academic records, enrollment and grading for a university.",
-    device: "desktop",
-    accent: "#a78bfa",
-    cover: img("projects/project-3.png"),
-    desc:
-      "A web-based university management system for academic records, student enrollment, course rosters, instructor evaluations and institutional metrics.",
-    highlights: [
-      "Role-based access for admins, instructors and students",
-      "Normalized relational schema on SQL Server",
-      "Grading ledgers, assignment uploads and reports",
-      "Curriculum scheduling with audit trails",
-    ],
-    stack: ["ASP.NET Core MVC", "C#", "SQL Server", "Entity Framework Core", "Bootstrap"],
-    gallery: [{ src: img("projects/project-3.png"), caption: "Learning Management System" }],
-    links: [{ kind: "github", label: "View on GitHub", href: "https://github.com/RanaZohaik" }],
-  },
-  {
-    id: "inventory",
-    category: "POS & Desktop",
-    title: "Retail Inventory Management",
-    tagline: "Stock control and supplier ledger for retail shops.",
-    device: "desktop",
-    accent: "#38bdf8",
-    cover: img("projects/project-5.png"),
-    desc:
-      "Desktop inventory software that tracks stock levels, sales, supplier restock thresholds and automated ledger reports.",
-    highlights: [
-      "Barcode and SKU entry with automatic restock alerts",
-      "SQL Server stored procedures for fast lookups",
-      "Sales archives and daily profitability analysis",
-      "Multi-warehouse tracking and vendor invoices",
-    ],
-    stack: ["C#", "WinForms", "SQL Server", "Stored procedures"],
-    gallery: [{ src: img("projects/project-5.png"), caption: "Retail Inventory" }],
-    links: [{ kind: "github", label: "View on GitHub", href: "https://github.com/RanaZohaik" }],
-  },
-  {
-    id: "admission",
-    category: "Web & Systems",
-    title: "Admission Workflow Optimization",
-    tagline: "A paper-based admission process redesigned with BPMN.",
-    device: "desktop",
-    accent: "#f472b6",
-    cover: img("projects/project-6.png"),
-    desc:
-      "Modeled and re-engineered a university admission workflow with BPMN, removing paper bottlenecks and reaching a documented 70% efficiency gain.",
-    highlights: [
-      "End-to-end process map from application to matriculation",
-      "Delays identified and replaced with automated stages",
-      "Documented 70% improvement in turnaround time",
-      "Operating guidelines standardized for faculty",
-    ],
-    stack: ["BPMN 2.0", "Process analysis", "Systems modeling"],
-    gallery: [{ src: img("projects/project-6.png"), caption: "Admission workflow" }],
     links: [{ kind: "github", label: "View on GitHub", href: "https://github.com/RanaZohaik" }],
   },
 ];
