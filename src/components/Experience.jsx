@@ -1,7 +1,10 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { education, experience, leadership } from "../data/site";
+import { useRef, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { Download, MapPin } from "lucide-react";
+import { education, experience, leadership, profile } from "../data/site";
 import Reveal from "./Reveal";
+
+const ease = [0.22, 1, 0.36, 1];
 
 const tabs = [
   { id: "experience", label: "Experience", items: experience },
@@ -9,10 +12,80 @@ const tabs = [
   { id: "leadership", label: "Leadership", items: leadership },
 ];
 
+const isNow = (item) => /present/i.test(item.period);
+
+// Everything inside a row slides up once, as it scrolls into view
+const lift = (delay = 0) => ({
+  initial: { opacity: 0, y: 26 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "0px 0px -12% 0px" },
+  transition: { duration: 0.8, delay, ease },
+});
+
+function Row({ item, n }) {
+  return (
+    <li className={`xp-row ${isNow(item) ? "is-now" : ""}`}>
+      {/* hairline that draws itself across the top of the row */}
+      <motion.span
+        className="xp-row__rule"
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+        transition={{ duration: 1.1, ease }}
+      />
+
+      {/* dot on the rail */}
+      <motion.span
+        className="xp-row__dot"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+        transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.15 }}
+      />
+
+      <span className="xp-row__idx" aria-hidden="true">
+        {String(n).padStart(2, "0")}
+      </span>
+
+      <motion.div className="xp-row__when" {...lift(0.05)}>
+        <strong>{item.period}</strong>
+        {item.place && (
+          <span>
+            <MapPin size={14} /> {item.place}
+          </span>
+        )}
+        {isNow(item) && <em className="xp-row__now">Current</em>}
+      </motion.div>
+
+      <div className="xp-row__body">
+        <motion.h3 {...lift(0.12)}>{item.role}</motion.h3>
+        <motion.p className="xp-row__org" {...lift(0.18)}>
+          {item.org}
+        </motion.p>
+
+        {item.points.length > 0 && (
+          <ul className="xp-row__points">
+            {item.points.map((p, i) => (
+              <motion.li key={p} {...lift(0.26 + i * 0.1)}>
+                {p}
+              </motion.li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </li>
+  );
+}
+
 export default function Experience() {
   const [tab, setTab] = useState("experience");
   const index = tabs.findIndex((t) => t.id === tab);
   const current = tabs[index];
+
+  // The rail fills with accent colour as you scroll down the list
+  const listRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 65%", "end 70%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
 
   return (
     <section id="experience" className="section">
@@ -41,51 +114,29 @@ export default function Experience() {
               </button>
             ))}
           </div>
+
+          <div className="now">
+            <span className="now__label">
+              <i aria-hidden="true" /> Currently
+            </span>
+            <strong>{experience[0].role}</strong>
+            <span className="now__org">
+              {experience[0].org} · {experience[0].place}
+            </span>
+            <a href={profile.cv} download className="now__link">
+              <Download size={16} /> Download CV
+            </a>
+          </div>
         </Reveal>
 
-        <div className="timeline">
-          <AnimatePresence mode="wait">
-            <motion.ol
-              key={tab}
-              className="timeline__list"
-              initial="hidden"
-              animate="show"
-              exit="exit"
-              variants={{
-                hidden: {},
-                show: { transition: { staggerChildren: 0.08 } },
-                exit: { opacity: 0, transition: { duration: 0.2 } },
-              }}
-            >
-              {current.items.map((item) => (
-                <motion.li
-                  key={item.role}
-                  className="timeline__item"
-                  variants={{
-                    hidden: { opacity: 0, y: 22 },
-                    show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
-                  }}
-                >
-                  <article className="glass timeline__card">
-                    <div className="timeline__top">
-                      <span className="chip">{item.period}</span>
-                      {item.place && <span className="timeline__place">{item.place}</span>}
-                    </div>
-                    <h3>{item.role}</h3>
-                    <p className="timeline__org">{item.org}</p>
-                    {item.points.length > 0 && (
-                      <ul className="timeline__points">
-                        {item.points.map((p) => (
-                          <li key={p}>{p}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </article>
-                </motion.li>
-              ))}
-            </motion.ol>
-          </AnimatePresence>
-        </div>
+        <ol className="xp-list" ref={listRef} key={tab}>
+          <span className="xp-list__rail" aria-hidden="true">
+            <motion.span style={{ scaleY: fill }} />
+          </span>
+          {current.items.map((item, i) => (
+            <Row key={item.role} item={item} n={i + 1} />
+          ))}
+        </ol>
       </div>
     </section>
   );

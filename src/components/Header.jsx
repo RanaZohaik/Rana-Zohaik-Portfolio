@@ -56,7 +56,8 @@ export default function Header({ theme, onOpenResume }) {
             <Logo onClick={(e) => go(e, "top")} />
 
             <nav className="nav" aria-label="Primary" onMouseLeave={() => setHovered(null)}>
-              {nav.map((n) => (
+              {/* Contact is the "Let's talk" button on the right, so it is not repeated here */}
+              {nav.filter((n) => n.id !== "contact").map((n) => (
                 <a
                   key={n.id}
                   href={`#${n.id}`}
