@@ -1050,7 +1050,13 @@
   .about,
   .xp,
   .contact {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about__stack {
+    max-width: 22rem;
+    margin-inline: auto 1.1rem;
+    margin-inline: auto;
+    padding-right: 1.1rem;
   }
   .about__frame {
     max-width: 22rem;
@@ -1062,11 +1068,11 @@
     max-width: 26rem;
   }
   .sk-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .xp-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .xp-row__when {
     flex-direction: row;
@@ -1099,17 +1105,17 @@
     gap: 0.75rem;
   }
   .stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .stat {
     padding: 0.9rem 1rem 1rem;
   }
   .facts > div {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
   }
   .footer__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .sk-row {
     padding-block: 1.6rem;

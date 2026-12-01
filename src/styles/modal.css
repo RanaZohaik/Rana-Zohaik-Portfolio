@@ -360,7 +360,7 @@
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   }
   .project {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
     max-height: 94vh;
     overflow-y: auto;

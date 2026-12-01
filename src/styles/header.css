@@ -372,3 +372,10 @@
     padding-inline: 0.8rem;
   }
 }
+
+/* very narrow phones (folded foldables): keep the bar on one line */
+@media (max-width: 340px) {
+  .header__bar .logo__name {
+    display: none;
+  }
+}
